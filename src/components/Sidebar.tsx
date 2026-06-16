@@ -1,10 +1,9 @@
 import { useState } from 'react';
+import { useLocation, Link } from 'react-router-dom';
 import {
     Home,
     BarChart2,
-    PieChart,
     TrendingUp,
-    Database,
     Settings,
     ChevronRight,
     Zap,
@@ -18,20 +17,18 @@ interface MenuItem {
 }
 
 interface SidebarProps {
-    activeItem?: string;
     onItemClick?: (name: string) => void;
 }
 
 const menuItems: MenuItem[] = [
-    { name: 'Home', icon: Home, href: '#' },
-    { name: 'Overview', icon: BarChart2, href: '#', badge: 'Live' },
-    { name: 'Analytics', icon: TrendingUp, href: '#' },
-    { name: 'Charts', icon: PieChart, href: '#' },
-    { name: 'Dataset', icon: Database, href: '#' },
+    { name: 'Situation', icon: Home, href: '/' },
+    { name: 'Complication', icon: BarChart2, href: '/complication' },
+    { name: 'Resolution', icon: TrendingUp, href: '/resolution' },
 ];
 
-export default function Sidebar({ activeItem = 'Home', onItemClick }: SidebarProps) {
+export default function Sidebar({ onItemClick }: SidebarProps) {
     const [hovered, setHovered] = useState<string | null>(null);
+    const location = useLocation();
 
     return (
         <aside className="w-64 max-md:w-16 h-screen sticky top-0 flex flex-col shrink-0 transition-all duration-300"
@@ -75,14 +72,14 @@ export default function Sidebar({ activeItem = 'Home', onItemClick }: SidebarPro
 
                 {menuItems.map((item) => {
                     const Icon = item.icon;
-                    const isActive = activeItem === item.name;
+                    const isActive = location.pathname === item.href;
                     const isHovered = hovered === item.name;
 
                     return (
-                        <a
+                        <Link
                             key={item.name}
-                            href={item.href}
-                            onClick={(e) => { e.preventDefault(); onItemClick?.(item.name); }}
+                            to={item.href}
+                            onClick={() => onItemClick?.(item.name)}
                             onMouseEnter={() => setHovered(item.name)}
                             onMouseLeave={() => setHovered(null)}
                             className="relative flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer select-none transition-all duration-200 group max-md:justify-center"
@@ -90,8 +87,8 @@ export default function Sidebar({ activeItem = 'Home', onItemClick }: SidebarPro
                                 background: isActive
                                     ? 'var(--accent-bg)'
                                     : isHovered
-                                    ? 'var(--social-bg)'
-                                    : 'transparent',
+                                        ? 'var(--social-bg)'
+                                        : 'transparent',
                                 border: isActive
                                     ? '1px solid var(--accent-border)'
                                     : '1px solid transparent',
@@ -135,7 +132,7 @@ export default function Sidebar({ activeItem = 'Home', onItemClick }: SidebarPro
                                         style={{ color: 'var(--accent)' }} />
                                 )}
                             </span>
-                        </a>
+                        </Link>
                     );
                 })}
             </nav>

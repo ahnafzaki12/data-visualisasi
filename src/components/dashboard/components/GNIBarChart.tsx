@@ -33,7 +33,8 @@ export default function GNIBarChart() {
                 <YAxis
                     type="category"
                     dataKey="country"
-                    width={108}
+                    width={132}
+                    interval={0}
                     tick={{ fill: 'var(--text)', fontSize: 11 }}
                     axisLine={{ stroke: 'var(--border)' }}
                     tickLine={false}

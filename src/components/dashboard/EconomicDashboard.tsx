@@ -10,17 +10,17 @@ export default function EconomicDashboard() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <ChartCard
                 icon={BarChart2}
-                eyebrow="dataset/gni_percapita.csv"
+                eyebrow="global_economy_final.csv · 2021"
                 title="Kesenjangan GNI per Kapita Antarnegara Masih Sangat Lebar"
             >
-                <div className="h-80">
+                <div className="h-[26rem]">
                     <GNIBarChart />
                 </div>
             </ChartCard>
 
             <ChartCard
                 icon={Globe}
-                eyebrow="dataset/gdp_by_country.csv"
+                eyebrow="global_economy_final.csv · 2021"
                 title="Distribusi GDP Dunia Terkonsentrasi di Belahan Bumi Utara"
                 badge="Top 5"
             >
@@ -31,7 +31,7 @@ export default function EconomicDashboard() {
 
             <ChartCard
                 icon={TrendingUp}
-                eyebrow="dataset/gdp_timeseries.csv"
+                eyebrow="global_economy_final.csv · 1970–2021"
                 title="Tren GDP Global Terus Naik, Didorong Negara Maju & Tiongkok"
             >
                 <div className="h-80">
@@ -41,7 +41,7 @@ export default function EconomicDashboard() {
 
             <ChartCard
                 icon={Activity}
-                eyebrow="dataset/gni_growth_corr.csv"
+                eyebrow="global_economy_final.csv · 212 negara · 2021"
                 title="Tidak Semua Negara Kaya Tumbuh Cepat — Hubungan GNI & Pertumbuhan Tidak Linear"
             >
                 <div className="h-80">
